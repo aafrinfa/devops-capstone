@@ -1,11 +1,16 @@
 ## Devops capstone project
 
+## By Aafrin Fathima- 231401001
+## PDA- Batch 4
+## Date: 26.12.2026
+
 ## Inital configuration
 
-*Created the repo
-*Initialized the git
-*Created the screenshots folder
+*Created the repo<br>
+*Initialized the git<br>
+*Created the screenshots folder<br>
 
-![Initialization 1](screenshots/devops_initialize.png)
-![Initialization 2](screenshots/devops_initialize2.png)
+<img src="screenshots/devops_initialize.png" width="400">
+<img src="screenshots/devops_initialize2.png" width="400">
+
 
