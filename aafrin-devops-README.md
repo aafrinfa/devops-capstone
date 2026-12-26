@@ -15,21 +15,21 @@
 
 ## Q1
 
-Created scrum project
+Created scrum project<br>
 <img src="screenshots/q1_1.png" width="400">
 <br>
-Created epic
+Created epic<br>
 <img src="screenshots/q1_2.png" width="400">
 <br>
-Created 6 stories under the epic with the keys HD -2, HD -3, HD -4, HD -5, HD -6, HD -7
+Created 6 stories under the epic with the keys HD -2, HD -3, HD -4, HD -5, HD -6, HD -7<br>
 <img src="screenshots/q1_3.png" width="400">
 <br>
-Created a sprint with the following items
+Created a sprint with the following items<br>
 <img src="screenshots/q1_4.png" width="400">
 <br>
-Active board at the start
+Active board at the start<br>
 <img src="screenshots/q1_5.png" width="400">
 <br>
-Active board at the end
+Active board at the end<br>
 <img src="screenshots/q1_6.png" width="400">
 <br>
