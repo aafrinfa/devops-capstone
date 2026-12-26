@@ -17,13 +17,19 @@
 
 Created scrum project
 <img src="screenshots/q1_1.png" width="400">
+<br>
 Created epic
 <img src="screenshots/q1_2.png" width="400">
+<br>
 Created 6 stories under the epic with the keys HD -2, HD -3, HD -4, HD -5, HD -6, HD -7
 <img src="screenshots/q1_3.png" width="400">
+<br>
 Created a sprint with the following items
 <img src="screenshots/q1_4.png" width="400">
+<br>
 Active board at the start
 <img src="screenshots/q1_5.png" width="400">
+<br>
 Active board at the end
 <img src="screenshots/q1_6.png" width="400">
+<br>
