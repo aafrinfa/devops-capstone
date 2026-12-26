@@ -13,4 +13,17 @@
 <img src="screenshots/devops_initialize.png" width="400">
 <img src="screenshots/devops_initialize2.png" width="400">
 
+## Q1
 
+Created scrum project
+<img src="screenshots/q1_1.png" width="400">
+Created epic
+<img src="screenshots/q1_2.png" width="400">
+Created 6 stories under the epic with the keys HD -2, HD -3, HD -4, HD -5, HD -6, HD -7
+<img src="screenshots/q1_3.png" width="400">
+Created a sprint with the following items
+<img src="screenshots/q1_4.png" width="400">
+Active board at the start
+<img src="screenshots/q1_5.png" width="400">
+Active board at the end
+<img src="screenshots/q1_6.png" width="400">
