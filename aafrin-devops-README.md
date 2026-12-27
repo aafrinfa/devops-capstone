@@ -13,7 +13,7 @@
 <img src="screenshots/devops_initialize.png" width="400">
 <img src="screenshots/devops_initialize2.png" width="400">
 
-## Q1
+## Q1 - Jira
 
 Created scrum project<br>
 <img src="screenshots/q1_1.png" width="400">
@@ -34,7 +34,7 @@ Active board at the end<br>
 <img src="screenshots/q1_6.png" width="400">
 <br>
 
-## Q2
+## Q2 - Docker basics
 
 Docker version and system info<br>
 <img src="screenshots/q2_1.png" width="400">
@@ -49,7 +49,7 @@ Stop, restart and remove the container.<br>
 <img src="screenshots/q2_4.png" width="400">
 <br>
 
-# Q3
+# Q3 - Docker pull 
 
 Pull python:3.12-slim and nginx:alpine <br>
 <img src="screenshots/q3_1.png" width="400">
@@ -59,4 +59,166 @@ Pull python:3.12 and compare its size with the slim image<br>
 <br>
 Show the digest of one image and pull that image again by digest<br>
 <img src="screenshots/q3_3.png" width="400">
+<br>
+
+# Q4 - Docker image
+
+File creation <br>
+<img src="screenshots/q4_1.png" width="400">
+<br>
+App creation<br>
+<img src="screenshots/q4_2.png" width="400">
+<br>
+Dockerfile creation<br>
+<img src="screenshots/q4_3.png" width="400">
+<br>
+Requirements creation<br>
+<img src="screenshots/q4_4.png" width="400">
+<br>
+.dockerignore creation<br>
+<img src="screenshots/q4_5.png" width="400">
+<br>
+Build the container<br>
+docker build -t hello-app:v1 .<br>
+<img src="screenshots/q4_6.png" width="400">
+<br>
+Run and use curl to test<br>
+docker run -d --name hello-container -p 5000:5000 hello-app:v1<br>
+curl http://localhost:5000<br>
+<img src="screenshots/q4_7.png" width="400">
+<br>
+Change app.py file(include v2)<br>
+<img src="screenshots/q4_8.png" width="400">
+<br>
+Build this image<br>
+<img src="screenshots/q4_9.png" width="400">
+<br>
+Remove previous container<br>
+Run new container<br>
+Use curl to test<br>
+<img src="screenshots/q4_10.png" width="400">
+<br>
+Run the history commands for both version and save it in a text file<br>
+<img src="screenshots/q4_11.png" width="400">
+<br>
+Tag the image and check the list of images<br>
+<img src="screenshots/q4_12.png" width="400">
+<br>
+Login to docker hub and push the imagw<br>
+<img src="screenshots/q4_13.png" width="400">
+<br>
+Docker hub profile<br>
+<img src="screenshots/q4_14.png" width="400">
+<br>
+https://hub.docker.com/r/aafrinfa/hello-app<br>
+
+
+
+# Q5 - Docker volume
+
+Question 5 initialization <br>
+<img src="screenshots/q5_1.png" width="400">
+<br>
+Create and inspect volume<br>
+<img src="screenshots/q5_2.png" width="400">
+<br>
+Run the container mounted on the named volume and run it 5 times, check the count<br>
+<img src="screenshots/q5_3.png" width="400">
+<br>
+<img src="screenshots/q5_4.png" width="400">
+<br>
+Remove the previous container, create a new container mounted on the same volume and run it again 2 times, check the count<br>
+<img src="screenshots/q5_5.png" width="400">
+<br>
+Run python:3.12-slim with a bind mount of your project folder and show that a file edited on the host is visible inside.<br>
+<img src="screenshots/q5_6.png" width="400">
+<br>
+<img src="screenshots/q5_7.png" width="400">
+<br>
+
+# Q6 - Docker network
+
+Initialization<br>
+<img src="screenshots/q6_1.png" width="400">
+<br>
+Create custom Network, run 2 apps and call http://web1:5000 from inside it, using urllib<br>
+<img src="screenshots/q6_2.png" width="400">
+<br>
+Run both containers on the default bridge network, repeat the call<br>
+Explanation:<br>
+The user-defined bridge network hello-net provides automatic DNS resolution between containers. Therefore, web2 can access web1 using its container name.
+<br>
+The default bridge network does not provide automatic container-name DNS resolution. Containers need IP addresses or legacy linking to communicate by name.
+<br>
+<img src="screenshots/q6_3.png" width="400">
+<br>
+Inspect the network and ip addresses<br>
+<img src="screenshots/q6_4.png" width="400">
+<br>
+
+# Q7 - Docker compose
+
+Create yaml and .env file<br>
+<img src="screenshots/q7_1.png" width="400">
+<br>
+
+### Docker Compose Configuration
+
+```yaml
+services:
+  web1:
+    build: .
+    container_name: web1
+    ports:
+      - "5000:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - shared-data:/data
+    networks:
+      - hello-network
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:5000/')"
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  web2:
+    build: .
+    container_name: web2
+    ports:
+      - "5003:5000"
+    environment:
+      GREETING: ${GREETING}
+    volumes:
+      - shared-data:/data
+    networks:
+      - hello-network
+    depends_on:
+      web1:
+        condition: service_healthy
+
+volumes:
+  shared-data:
+
+networks:
+  hello-network:
+    driver: bridge
+```
+<br>
+Build the compose<br>
+<img src="screenshots/q7_2.png" width="400">
+<br>
+Check the docker compose ps output and both services output
+<br>
+<img src="screenshots/q7_3.png" width="400">
+<br>
+Take the compose down and check volume persistence
+<br>
+<img src="screenshots/q7_4.png" width="400">
 <br>
