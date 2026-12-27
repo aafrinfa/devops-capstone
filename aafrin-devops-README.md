@@ -332,3 +332,91 @@ Create a new image tag from the existing image and update the deployement<br>
 Check rollout<br>
 <img src="screenshots/q9_6.png" width="400">
 <br>
+
+# Q10 - Kubernetes volume
+
+### pvc.yaml
+
+```yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: hello-app-pvc
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+```
+
+### deployment.yaml
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hello-app
+  template:
+    metadata:
+      labels:
+        app: hello-app
+    spec:
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: hello-app
+          image: hello-app:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          volumeMounts:
+            - name: app-storage
+              mountPath: /data
+            - name: config-volume
+              mountPath: /config
+              readOnly: true
+      volumes:
+        - name: app-storage
+          persistentVolumeClaim:
+            claimName: hello-app-pvc
+        - name: config-volume
+          configMap:
+            name: hello-app-config
+```
+
+### configmap.yaml
+
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: hello-app-config
+data:
+  app.txt: |
+    Hello App Configuration
+    Environment: Kubernetes
+    Application: hello-app
+```
+
+<br>
+Output
+<br>
+Initialize<br>
+<img src="screenshots/q10_1.png" width="400">
+<br>
+Apply yaml files and kubectl get pv,pvc output<br>
+<img src="screenshots/q10_2.png" width="400">
+<br>
+Application output: Before results<br>
+<img src="screenshots/q10_3.png" width="400">
+<img src="screenshots/q10_4.png" width="400">
+<br>
+After results<br>
+<img src="screenshots/q10_5.png" width="400">
+<br>
