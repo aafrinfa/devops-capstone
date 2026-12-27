@@ -248,3 +248,87 @@ Output:
 <br>
 <img src="screenshots/q8_2.png" width="400">
 <br>
+
+## Q9 -  Kubernetes containers
+
+### deployment.yaml
+
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hello-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hello-app
+  template:
+    metadata:
+      labels:
+        app: hello-app
+    spec:
+      containers:
+        - name: hello-app
+          image: hello-app:v2
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "64Mi"
+            limits:
+              cpu: "500m"
+              memory: "128Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+```
+
+### service.yaml
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-app-service
+spec:
+  type: NodePort
+  selector:
+    app: hello-app
+  ports:
+    - port: 5000
+      targetPort: 5000
+      nodePort: 30009
+```
+
+Output
+<br>
+Initialize<br>
+<img src="screenshots/q9_1.png" width="400">
+<br>
+Deploynets<br>
+<img src="screenshots/q9_2.png" width="400">
+<br>
+Application output<br>
+<img src="screenshots/q9_3.png" width="400">
+<br>
+Created replicas, deleted one pod and it gets replaced<br>
+<img src="screenshots/q9_4.png" width="400">
+<br>
+Create a new image tag from the existing image and update the deployement<br>
+<img src="screenshots/q9_5.png" width="400">
+<br>
+Check rollout<br>
+<img src="screenshots/q9_6.png" width="400">
+<br>
