@@ -36,7 +36,11 @@ Active board at the end<br>
 
 ## Q2 - Docker basics
 
+### Completed in kodekloud
+
 Docker version and system info<br>
+Code: docker --version 
+Code: docker info
 <img src="screenshots/q2_1.png" width="400">
 <br>
 nginx container in the background, named web-test , on host port 8081<br>
@@ -51,6 +55,8 @@ Stop, restart and remove the container.<br>
 
 # Q3 - Docker pull 
 
+### Completed in kodekloud
+
 Pull python:3.12-slim and nginx:alpine <br>
 <img src="screenshots/q3_1.png" width="400">
 <br>
@@ -62,6 +68,8 @@ Show the digest of one image and pull that image again by digest<br>
 <br>
 
 # Q4 - Docker image
+
+### Includes project folder with files
 
 File creation <br>
 <img src="screenshots/q4_1.png" width="400">
@@ -116,6 +124,8 @@ https://hub.docker.com/r/aafrinfa/hello-app<br>
 
 # Q5 - Docker volume
 
+### Includes project folder with files
+
 Question 5 initialization <br>
 <img src="screenshots/q5_1.png" width="400">
 <br>
@@ -138,6 +148,8 @@ Run python:3.12-slim with a bind mount of your project folder and show that a fi
 
 # Q6 - Docker network
 
+### Includes combined project folder with files for both Q6 and Q7
+
 Initialization<br>
 <img src="screenshots/q6_1.png" width="400">
 <br>
@@ -157,6 +169,8 @@ Inspect the network and ip addresses<br>
 <br>
 
 # Q7 - Docker compose
+
+### Includes combined project folder with files for both Q6 and Q7
 
 Create yaml and .env file<br>
 <img src="screenshots/q7_1.png" width="400">
@@ -250,6 +264,8 @@ Output:
 <br>
 
 ## Q9 -  Kubernetes containers
+
+### Includes project folder with files
 
 ### deployment.yaml
 
@@ -424,6 +440,8 @@ After results<br>
 
 # Q11 - Ansible playground
 
+### Includes project folder with files
+
 ### deploy.yml
 
 ```yaml
@@ -489,14 +507,20 @@ App creation<br>
 <img src="screenshots/q11_2.png" width="400">
 <br>
 Validate inventory and syntax check<br>
+Code: ansible-inventory -i inventory.ini --list<br>
+Code: ansible-playbook -i inventory.ini deploy.yml --syntax-check<br>
 <img src="screenshots/q11_3.png" width="400">
 <br>
 Run deployment<br>
+Code: ansible-playbook -i inventory.ini deploy.yml<br>
 <img src="screenshots/q11_4.png" width="400">
 <br>
 Verify application<br>
+Code: docker ps<br>
+Code: curl http://localhost:5002<br>
 <img src="screenshots/q11_5.png" width="400">
 <br>
 Test idempotency<br>
+Code: ansible-playbook -i inventory.ini deploy.yml<br>
 <img src="screenshots/q11_6.png" width="400">
 <br>
