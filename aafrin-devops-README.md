@@ -33,3 +33,30 @@ Active board at the start<br>
 Active board at the end<br>
 <img src="screenshots/q1_6.png" width="400">
 <br>
+
+## Q2
+
+Docker version and system info<br>
+<img src="screenshots/q2_1.png" width="400">
+<br>
+nginx container in the background, named web-test , on host port 8081<br>
+<img src="screenshots/q2_2.png" width="400">
+<br>
+ List containers, view its logs, open a shell inside it and inspect its IP address<br>
+<img src="screenshots/q2_3.png" width="400">
+<br>
+Stop, restart and remove the container.<br>
+<img src="screenshots/q2_4.png" width="400">
+<br>
+
+# Q3
+
+Pull python:3.12-slim and nginx:alpine <br>
+<img src="screenshots/q3_1.png" width="400">
+<br>
+Pull python:3.12 and compare its size with the slim image<br>
+<img src="screenshots/q3_2.png" width="400">
+<br>
+Show the digest of one image and pull that image again by digest<br>
+<img src="screenshots/q3_3.png" width="400">
+<br>
