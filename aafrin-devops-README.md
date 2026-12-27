@@ -415,8 +415,88 @@ Apply yaml files and kubectl get pv,pvc output<br>
 <br>
 Application output: Before results<br>
 <img src="screenshots/q10_3.png" width="400">
+<br>
 <img src="screenshots/q10_4.png" width="400">
 <br>
 After results<br>
 <img src="screenshots/q10_5.png" width="400">
+<br>
+
+# Q11 - Ansible playground
+
+### deploy.yml
+
+```yaml
+---
+- name: Deploy Flask application using Ansible
+  hosts: local
+  become: false
+
+  vars:
+    app_dir: /home/aafrin/aafrin-devops/q11/app
+    image_name: hello-app
+    image_tag: v1
+    container_name: hello-container
+    app_port: 5002
+
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: ./app/
+        dest: "{{ app_dir }}/"
+        mode: '0644'
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ image_tag }}"
+        source: build
+        build:
+          path: "{{ app_dir }}"
+
+    - name: Run application container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "{{ app_port }}:5000"
+
+    - name: Check application URL
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}"
+        status_code: 200
+      register: app_response
+      retries: 5
+      delay: 3
+      until: app_response.status == 200
+```
+
+<br>
+Output
+<br>
+Initialize<br>
+<img src="screenshots/q11_1.png" width="400">
+<br>
+App creation<br>
+<img src="screenshots/q11_2.png" width="400">
+<br>
+Validate inventory and syntax check<br>
+<img src="screenshots/q11_3.png" width="400">
+<br>
+Run deployment<br>
+<img src="screenshots/q11_4.png" width="400">
+<br>
+Verify application<br>
+<img src="screenshots/q11_5.png" width="400">
+<br>
+Test idempotency<br>
+<img src="screenshots/q11_6.png" width="400">
 <br>

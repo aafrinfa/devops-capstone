@@ -1,0 +1,50 @@
+---
+- name: Deploy Flask application using Ansible
+  hosts: local
+  become: false
+
+  vars:
+    app_dir: /home/aafrin/q11/app
+    image_name: hello-app
+    image_tag: v1
+    container_name: hello-container
+    app_port: 5002
+
+  tasks:
+    - name: Create application directory
+      ansible.builtin.file:
+        path: "{{ app_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy application files
+      ansible.builtin.copy:
+        src: ./app/
+        dest: "{{ app_dir }}/"
+        mode: '0644'
+
+    - name: Build Docker image
+      community.docker.docker_image:
+        name: "{{ image_name }}"
+        tag: "{{ image_tag }}"
+        source: build
+        build:
+          path: "{{ app_dir }}"
+
+    - name: Run application container
+      community.docker.docker_container:
+        name: "{{ container_name }}"
+        image: "{{ image_name }}:{{ image_tag }}"
+        state: started
+        restart_policy: unless-stopped
+        ports:
+          - "{{ app_port }}:5000"
+
+    - name: Check application URL
+      ansible.builtin.uri:
+        url: "http://localhost:{{ app_port }}"
+        status_code: 200
+      register: app_response
+      retries: 5
+      delay: 3
+      until: app_response.status == 200
