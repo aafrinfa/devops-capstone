@@ -1,0 +1,20 @@
+IMAGE          CREATED         CREATED BY                                      SIZE      COMMENT
+ac7484ece8c4   6 minutes ago   CMD ["python" "app.py"]                         0B        buildkit.dockerfile.v0
+<missing>      6 minutes ago   EXPOSE 5000/tcp                                 0B        buildkit.dockerfile.v0
+<missing>      6 minutes ago   USER appuser                                    0B        buildkit.dockerfile.v0
+<missing>      6 minutes ago   ENV DATA_DIR=/data                              0B        buildkit.dockerfile.v0
+<missing>      6 minutes ago   COPY --chown=appuser:appuser app.py . # buil…   12.3kB    buildkit.dockerfile.v0
+<missing>      6 minutes ago   RUN /bin/sh -c useradd -m appuser &&     mkd…   73.7kB    buildkit.dockerfile.v0
+<missing>      6 minutes ago   RUN /bin/sh -c pip install --no-cache-dir -r…   15.3MB    buildkit.dockerfile.v0
+<missing>      6 minutes ago   COPY requirements.txt . # buildkit              12.3kB    buildkit.dockerfile.v0
+<missing>      6 minutes ago   WORKDIR /app                                    8.19kB    buildkit.dockerfile.v0
+<missing>      8 days ago      CMD ["python3"]                                 0B        buildkit.dockerfile.v0
+<missing>      8 days ago      RUN /bin/sh -c set -eux;  for src in idle3 p…   16.4kB    buildkit.dockerfile.v0
+<missing>      8 days ago      RUN /bin/sh -c set -eux;   savedAptMark="$(a…   41.4MB    buildkit.dockerfile.v0
+<missing>      8 days ago      ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a…   0B        buildkit.dockerfile.v0
+<missing>      8 days ago      ENV PYTHON_VERSION=3.12.16                      0B        buildkit.dockerfile.v0
+<missing>      8 days ago      ENV GPG_KEY=7169605F62C751356D054A26A821E680…   0B        buildkit.dockerfile.v0
+<missing>      8 days ago      RUN /bin/sh -c set -eux;  apt-get update;  a…   4.79MB    buildkit.dockerfile.v0
+<missing>      8 days ago      ENV LANG=C.UTF-8                                0B        buildkit.dockerfile.v0
+<missing>      8 days ago      ENV PATH=/usr/local/bin:/usr/local/sbin:/usr…   0B        buildkit.dockerfile.v0
+<missing>      9 days ago      # debian.sh --arch 'amd64' out/ 'trixie' '@1…   88MB      debuerreotype 0.18
