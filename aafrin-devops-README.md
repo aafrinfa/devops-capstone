@@ -222,3 +222,29 @@ Take the compose down and check volume persistence
 <br>
 <img src="screenshots/q7_4.png" width="400">
 <br>
+
+# Q8 - Kubernetes on minikube
+
+### Kubernetes Setup and Verification
+
+```bash
+minikube start --driver=docker
+minikube status
+kubectl cluster-info
+kubectl get nodes
+kubectl get pods -A
+
+kubectl create namespace capstone
+kubectl get namespaces
+
+minikube image load hello-app:v2
+minikube image ls | grep hello-app
+```
+
+<br>
+Output:
+<br>
+<img src="screenshots/q8_1.png" width="400">
+<br>
+<img src="screenshots/q8_2.png" width="400">
+<br>
